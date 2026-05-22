@@ -1,0 +1,115 @@
+﻿/* =========================
+   GLOBAL STYLES
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    margin-right: 10px;
+    transition: color 0.3s ease;
+}
+
+    .nav-link:hover {
+        color: #ffc107 !important;
+    }
+
+/* CTA Button */
+.btn-warning {
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/images/hero.jpg') no-repeat center center/cover;
+    padding: 80px 20px;
+}
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section p {
+        font-size: 1.1rem;
+    }
+
+    /* Search Box */
+    .hero-section input {
+        border-radius: 25px;
+        padding: 10px;
+    }
+
+    .hero-section button {
+        border-radius: 25px;
+        padding: 10px 20px;
+    }
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.container {
+    max-width: 1200px;
+}
+
+/* =========================
+   PROPERTY CARD (Future Use)
+========================= */
+.property-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .property-card img {
+        height: 200px;
+        object-fit: cover;
+    }
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section input {
+        width: 100% !important;
+    }
+
+    .hero-section form {
+        flex-direction: column;
+    }
+
+    .hero-section button {
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,83 @@
+﻿@model DreamProperties.Models.LoginModel
+
+@{
+    ViewData["Title"] = "Login Page";
+}
+
+<!-- Bootstrap CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">Login</h4>
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                    {
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.Username)
+                            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", @placeholder = "Enter username" })
+                            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.Password)
+                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Enter password" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    }
+
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger mt-3 text-center">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('loginForm').onsubmit = async function (event) {
+            event.preventDefault();
+
+            const formData = new FormData(this);
+
+            try {
+                const response = await fetch("/login", {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include' // Important to include cookies in the request
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    LocalStorage.setItem("jwtToken", data.token); // Store the JWT token in localStorage
+
+                    // Redirect to home page or any other page after successful login
+                    const protectedResponse = await fetch("/home/index", {
+                        method: 'GET',
+                        headers: {
+                            "Authorization": Bearer ${data.token}
+                        }
+                    });
+            // Optional: redirect if fetch to protected route succeeds
+            // if (protectedResponse.ok) {
+            //     window.location.href = "/home/index";
+            // }
+        }
+                    } catch (error) {
+            console.error("Login failed:", error);
+        }
+                };
+    </script>
+}
+
